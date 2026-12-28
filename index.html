@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>Arun G</title>
+<meta name="description" content="Application security leader in London, helping engineering teams build and adopt AI securely. Open-source security tools, background and contact links.">
+<link rel="canonical" href="https://arunzer0.github.io/">
+<meta property="og:type" content="profile">
+<meta property="og:title" content="Arun G">
+<meta property="og:description" content="Application security leader in London, helping engineering teams build and adopt AI securely.">
+<meta property="og:url" content="https://arunzer0.github.io/">
+<meta property="og:image" content="https://arunzer0.github.io/share.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<main id="main">
+<section class="hero">
+  <div class="left">
+  <nav aria-label="Main">
+    <a href="#work">Work</a><a href="#leadership">Leadership</a><a href="#code">Code</a><a href="#background">Experience</a><a href="#training">Training</a><a href="#contact">Contact</a>
+  </nav>
+  <div class="intro">
+    <h1>Arun G</h1>
+    <p class="lead">I help engineering teams build and adopt AI securely.</p>
+    <p>I’m an application security leader in London, with more than 12 years across software and application security. I’ve written software, designed platforms and founded two technology companies, so I treat security as part of building well.</p>
+    <p class="links"><a class="btn" href="https://www.linkedin.com/in/arunkumaarg/">LinkedIn</a><a class="btn line" href="https://github.com/arunzer0">GitHub</a></p>
+  </div>
+  </div>
+  <div class="face"><img src="avatar.jpg" width="989" height="1173" alt="Illustrated portrait of Arun, smiling, with glasses, a beard and a red hoodie"></div>
+</section>
+
+<section class="band work" id="work">
+  <h2>My application security work</h2>
+  <div class="three">
+    <div><h3>Application security strategy</h3><p>I lead application security for enterprise financial platforms, from secure design to automated checks in the delivery pipeline.</p></div>
+    <div><h3>Threat modelling</h3><p>I work through how a system could be attacked with the people building it, before the code is written.</p></div>
+    <div><h3>Security design review</h3><p>I review new architectures and help teams choose a secure design that still lets them deliver.</p></div>
+    <div><h3>Bug bounty</h3><p>I manage a bug bounty programme, so independent researchers can report problems safely.</p></div>
+    <div><h3>Third-party penetration testing</h3><p>I run a programme of external tests and work with engineering teams to get the results fixed.</p></div>
+    <div><h3>Securing AI features</h3><p>I advise data and engineering teams on prompt injection, input validation and safe API design.</p></div>
+  </div>
+</section>
+
+<section class="band threat" id="ai">
+  <div class="risks">
+    <h2>Four places an AI assistant goes wrong</h2>
+    <div class="pick">
+      <button type="button" id="r-injection" data-r="injection"><b>A</b>Prompt injection</button>
+      <button type="button" id="r-agency" data-r="agency"><b>B</b>Excessive agency</button>
+      <button type="button" id="r-disclosure" data-r="disclosure"><b>C</b>Data disclosure</button>
+      <button type="button" id="r-output" data-r="output"><b>D</b>Unsafe output</button>
+    </div>
+    <div class="says" aria-live="polite">
+      <p data-r="injection">Text on a web page can carry instructions, and the assistant may follow them. Treat everything it reads as untrusted, and don’t rely on the prompt alone to stop it.</p>
+      <p data-r="agency">An assistant with broad permissions turns one bad answer into a real action. Give each tool the least access it needs, and ask a person before anything irreversible.</p>
+      <p data-r="disclosure">The assistant can repeat anything it can read. Check the user’s own permissions when data is fetched, not after the answer is written.</p>
+      <p data-r="output">A reply can contain a script, a link or a query. Validate and encode it as you would any user input before another system uses it.</p>
+    </div>
+    <p class="src">Risks from the <a href="https://genai.owasp.org/resource/owasp-genai-llm-top-10-2026/">OWASP Top 10 for LLM Applications 2026</a>.</p>
+  </div>
+  <div class="model">
+    <svg viewBox="0 0 600 500" role="img" aria-labelledby="mt md">
+      <title id="mt">Threat model of an AI assistant</title>
+      <desc id="md">A user and a web page sit outside a trust boundary. An AI assistant, its tools and private data sit inside. Four risks are marked on the connections between them.</desc>
+      <defs><marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerUnits="userSpaceOnUse" markerWidth="20" markerHeight="20" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z"/></marker></defs>
+      <rect class="zone" x="196" y="14" width="392" height="472" rx="28"/>
+      <text class="zl" x="392" y="46" text-anchor="middle">Trust boundary</text>
+
+      <g class="flow" data-r="output"><path d="M236 206 160 158"/></g>
+      <g class="flow" data-r="injection"><path d="M160 344 236 294"/></g>
+      <g class="flow" data-r="agency"><path d="M364 206 440 158"/></g>
+      <g class="flow" data-r="disclosure"><path d="M440 344 364 294"/></g>
+
+      <g transform="translate(16 62)"><rect class="sh" x="7" y="8" width="138" height="112" rx="16"/><rect class="card" width="138" height="112" rx="16"/>
+        <circle class="ink" cx="69" cy="34" r="16"/><path class="ink" d="M37 76c0-18 14-24 32-24s32 6 32 24z"/><text x="69" y="99" text-anchor="middle">User</text></g>
+      <g transform="translate(16 326)"><rect class="sh" x="7" y="8" width="138" height="112" rx="16"/><rect class="card" width="138" height="112" rx="16"/>
+        <rect class="ink" x="35" y="16" width="68" height="56" rx="6"/><path class="cut" d="M43 34h52M43 46h52M43 58h30"/><circle class="dot" cx="43" cy="24" r="3"/><circle class="dot" cx="53" cy="24" r="3"/><text x="69" y="99" text-anchor="middle">Web page</text></g>
+      <g transform="translate(434 62)"><rect class="sh" x="7" y="8" width="138" height="112" rx="16"/><rect class="card" width="138" height="112" rx="16"/>
+        <rect class="ink" x="33" y="16" width="72" height="56" rx="6"/><path class="cut" d="m44 32 11 11-11 11M63 56h24"/><text x="69" y="99" text-anchor="middle">Tools</text></g>
+      <g transform="translate(434 326)"><rect class="sh" x="7" y="8" width="138" height="112" rx="16"/><rect class="card" width="138" height="112" rx="16"/>
+        <path class="ink" d="M41 24v40c0 6 12 10 28 10s28-4 28-10V24z"/><ellipse class="lid" cx="69" cy="24" rx="28" ry="9"/><path class="cut" d="M41 42c0 6 12 10 28 10s28-4 28-10"/><text x="69" y="99" text-anchor="middle">Private data</text></g>
+
+      <path class="sh" d="M307 178h0a80 80 0 1 1 0 160 80 80 0 0 1 0-160"/>
+      <circle class="ink" cx="300" cy="250" r="80"/>
+      <path class="bub" d="M268 208h64a10 10 0 0 1 10 10v26a10 10 0 0 1-10 10h-34l-14 13v-13h-16a10 10 0 0 1-10-10v-26a10 10 0 0 1 10-10z"/>
+      <circle class="ink" cx="282" cy="231" r="4"/><circle class="ink" cx="300" cy="231" r="4"/><circle class="ink" cx="318" cy="231" r="4"/>
+      <text class="inv" x="300" y="296" text-anchor="middle">Assistant</text>
+
+      <g class="mark" data-r="injection"><circle cx="196" cy="319" r="19"/><text x="196" y="326" text-anchor="middle">A</text></g>
+      <g class="mark" data-r="agency"><circle cx="404" cy="181" r="19"/><text x="404" y="188" text-anchor="middle">B</text></g>
+      <g class="mark" data-r="disclosure"><circle cx="404" cy="319" r="19"/><text x="404" y="326" text-anchor="middle">C</text></g>
+      <g class="mark" data-r="output"><circle cx="196" cy="181" r="19"/><text x="196" y="188" text-anchor="middle">D</text></g>
+    </svg>
+  </div>
+</section>
+
+<section class="band lead-s" id="leadership">
+  <h2>Leading technology, not only securing it</h2>
+  <div class="four">
+    <div><h3>Architecture</h3><p>As lead architect at a software company, I designed the core platform and wrote the secure coding guidelines used across several projects.</p></div>
+    <div><h3>Building a business</h3><p>I founded a software and security company in India and led it, setting strategy and financial plans, winning clients and mentoring the team. I later founded a second technology company in London. I’m now a shareholder in both, with no active role.</p></div>
+    <div><h3>AI adoption</h3><p>I set principles that help engineering teams use AI safely, from the data going in to the APIs around it.</p></div>
+    <div><h3>Decisions with executives</h3><p>I explain technical risk to engineering managers and security executives in terms of business priorities, with a recommendation.</p></div>
+  </div>
+</section>
+
+<section class="band code" id="code">
+  <h2>Code I’ve published</h2>
+  <div class="own">
+    <a href="https://github.com/arunzer0/swagger-unauth-testing-tool"><h3>swagger-unauth-testing-tool</h3><p>Reads an API’s swagger.json, calls every endpoint without signing in and saves the responses, so you can spot what should have been protected.</p><span>Python</span></a>
+    <a href="https://github.com/arunzer0/swagger-ui-checker"><h3>swagger-ui-checker</h3><p>Checks a list of sites for Swagger UI pages left open in production.</p><span>Python, Apache 2.0</span></a>
+    <a href="https://github.com/arunzer0/owasp2021"><h3>owasp2021</h3><p>ASP.NET Core examples for the OWASP Top 10, starting with error handling for security misconfiguration.</p><span>C#, MIT</span></a>
+  </div>
+  <p class="note">Only test systems you own or have permission to test.</p>
+  <h3 class="fh">Open-source projects I’ve forked</h3>
+  <p class="fs">Other people’s work, linked to the original projects.</p>
+  <ul class="forks">
+    <li><a href="https://github.com/OWASP/www-project-threatatlas">OWASP ThreatAtlas</a><span>Collaborative threat modelling</span></li>
+    <li><a href="https://github.com/OWASP/cve-lite-cli">OWASP CVE Lite CLI</a><span>Dependency vulnerability scanner for JavaScript and TypeScript</span></li>
+    <li><a href="https://github.com/msoedov/agentic_security">Agentic Security</a><span>Vulnerability scanner for LLMs and agents</span></li>
+    <li><a href="https://github.com/BaaRai/ARTEX">ARTEX</a><span>AI penetration testing system</span></li>
+    <li><a href="https://github.com/agiresearch/AIOS">AIOS</a><span>Operating system for AI agents</span></li>
+  </ul>
+  <p><a class="btn pale" href="https://github.com/arunzer0?tab=repositories">All my public repositories</a></p>
+</section>
+
+<section class="band back" id="background">
+  <h2>From teaching code to leading security</h2>
+  <ul class="jobs">
+    <li><h3>Global asset manager, London</h3><p>Vice President, Information Security. I lead application security strategy, including design reviews, threat modelling, security testing and safe AI adoption.</p></li>
+    <li><h3>Software services company, India</h3><p>Technical Lead, focused on application security. I brought automated security testing into existing projects, reviewed code and trained developers in secure coding.</p></li>
+    <li><h3>Software company, India</h3><p>Lead Software Architect. I designed the core platform, led application security assessments for clients and wrote the secure coding guidelines.</p></li>
+    <li><h3>Global IT services company and a software firm, India</h3><p>Software developer. I built products and reviewed code and technical designs.</p></li>
+    <li><h3>IT training company, Chennai</h3><p>Senior Trainer for two years, teaching software skills to students and companies.</p></li>
+  </ul>
+  <div class="three two facts">
+    <div><h3>Certifications</h3><ul><li>Certified Application Security Engineer</li><li>SecureFlag Advanced Threat Modeling</li><li>MCSA: Web Applications</li><li>Microsoft Certified Professional</li></ul></div>
+    <div><h3>Education</h3><p>Master of Computer Applications</p><p>Bachelor’s in Computer Science</p></div>
+  </div>
+</section>
+
+<section class="band train" id="training">
+  <h2>Training people is where I started</h2>
+  <div class="three">
+    <div><h3>Security training across EMEA</h3><p>I’ve trained large groups of analysts and engineers across Europe, the Middle East and Africa, including new joiners.</p></div>
+    <div><h3>Security champions</h3><p>I build and mentor a network of security champions, so good decisions don’t depend on one central team.</p></div>
+    <div><h3>Two years as a software trainer</h3><p>I taught students and company teams, ran seminars and prepared people for certification.</p></div>
+  </div>
+</section>
+</main>
+
+<footer class="band foot" id="contact">
+  <h2>Let’s talk about secure AI</h2>
+  <p>Message me on LinkedIn about speaking, secure AI adoption, or a difficult security or architecture problem.</p>
+  <p class="links"><a class="btn" href="https://www.linkedin.com/in/arunkumaarg/">Message me on LinkedIn</a><a class="btn line" href="https://github.com/arunzer0">Follow on GitHub</a></p>
+  <p class="small">Views are my own, not my employer’s. This site uses no cookies or tracking.</p>
+</footer>
+<script src="site.js"></script>
+</body>
+</html>
